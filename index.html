@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111b" />
+  <title>DEEP TIME — Evolution Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Deep Time home"><span class="brand-mark">◉</span><span>DEEP<span class="brand-light">TIME</span></span></a>
+      <div class="top-context"><span class="live-dot"></span> OBSERVATORY <span class="context-divider">/</span> SIMULATION 01</div>
+      <button class="icon-button" id="resetButton" aria-label="Reset simulation" title="Reset simulation">↺</button>
+    </header>
+
+    <section class="main-grid">
+      <section class="universe" aria-label="3D planet visualization">
+        <div class="universe-heading">
+          <div class="eyebrow">A WORLD, IN THE MAKING</div>
+          <h1>Life finds<br><em>a way.</em></h1>
+        </div>
+        <div class="orbit-label label-sun"><span class="label-line"></span> G-TYPE STAR</div>
+        <div class="orbit-label label-moon"><span class="label-line"></span> THE MOON</div>
+        <canvas id="scene" aria-label="Rotating 3D view of a living planet"></canvas>
+        <div class="planet-caption"><span class="planet-symbol">⌖</span> KEPLER-186f <span class="caption-sep">·</span> OCEAN WORLD</div>
+        <div class="drag-hint">DRAG TO ORBIT <span>↔</span></div>
+        <div class="time-readout"><span class="eyebrow">PLANETARY AGE</span><strong id="ageDisplay">0.00</strong><span class="age-unit">BILLION YEARS</span></div>
+        <div class="stage-toast" id="stageToast"><span class="toast-icon">✦</span><span id="toastText">A new world begins</span></div>
+        <div class="timeline">
+          <div class="timeline-head"><span>DEEP TIME</span><span id="timelineEra">HADEAN EON</span></div>
+          <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div><div class="timeline-marker" id="timelineMarker"></div><div class="timeline-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="timeline-labels"><span>4.5 Ga</span><span>3.5 Ga</span><span>2.5 Ga</span><span>1.5 Ga</span><span>NOW</span></div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="panel-scroll">
+          <div class="panel-title-row"><div><div class="eyebrow">PLANETARY LAB</div><h2>World systems</h2></div><div class="live-pill"><span></span> LIVE</div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">BIODIVERSITY <span class="metric-icon">⌁</span></div><div class="metric-number"><span id="speciesCount">0</span><small>species</small></div><div class="metric-foot"><span class="trend-up" id="bioTrend">—</span><span>living lineages</span></div><div class="mini-chart" id="bioChart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card"><div class="metric-label">ATMOSPHERIC O₂ <span class="metric-icon">◌</span></div><div class="metric-number"><span id="oxygenValue">0.0</span><small>%</small></div><div class="metric-foot"><span class="metric-subtle">of atmosphere</span><span class="oxygen-state" id="oxygenState">TRACE</span></div><div class="oxygen-bar"><span id="oxygenBar"></span></div></article>
+          </div>
+          <div class="section-rule"><span>CELESTIAL CONDITIONS</span><i></i></div>
+          <div class="slider-control"><div class="slider-heading"><label for="moonSlider">Lunar distance</label><span class="slider-value"><b id="moonValue">1.0</b> <small>× TODAY</small></span></div><input id="moonSlider" type="range" min="0.5" max="3" value="1" step="0.1"><div class="range-hints"><span>Closer tides</span><span>Farther tides</span></div></div>
+          <div class="slider-control sunlight-control"><div class="slider-heading"><label for="sunSlider">Solar distance</label><span class="slider-value"><b id="sunValue">1.00</b> <small>× TODAY</small></span></div><input id="sunSlider" type="range" min="0.7" max="1.3" value="1" step="0.01"><div class="range-hints"><span>Closer · warmer</span><span>Farther · cooler</span></div></div>
+          <div class="section-rule"><span>TIME FLOW</span><i></i></div>
+          <div class="time-controls"><button class="play-button" id="playButton" aria-label="Pause simulation"><span id="playIcon">Ⅱ</span></button><div class="speed-group" role="group" aria-label="Simulation speed"><button class="speed-button active" data-speed="1">1×</button><button class="speed-button" data-speed="5">5×</button><button class="speed-button" data-speed="20">20×</button><button class="speed-button" data-speed="100">100×</button></div></div>
+          <div class="speed-caption"><span class="pulse-dot"></span><span id="speedCaption">1 second = 1 million years</span><span class="speed-separator">·</span><span id="runState">RUNNING</span></div>
+          <div class="section-rule event-rule"><span>INTERVENTIONS</span><i></i><span class="event-count" id="eventCount">0 EVENTS</span></div>
+          <div class="event-buttons"><button class="event-button" id="volcanoButton"><span class="event-symbol volcano-symbol">♨</span><span><b>Supervolcano</b><small>Trigger a global winter</small></span><span class="event-arrow">↗</span></button><button class="event-button" id="asteroidButton"><span class="event-symbol asteroid-symbol">✷</span><span><b>Asteroid impact</b><small>Reset the evolutionary clock</small></span><span class="event-arrow">↗</span></button></div>
+          <div class="event-alert" id="eventAlert" role="status" aria-live="polite"></div>
+          <div class="note"><span>ⓘ</span> You are the observer. The world writes its own story.</div>
+        </div>
+      </aside>
+    </section>
+    <footer class="footer"><span>AN EXPERIMENT IN DEEP TIME</span><span class="footer-center">NO INPUTS. NO DESTINATION. JUST LIFE.</span><span>BUILD 01.04 <b>●</b></span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
